@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import ScrollPlayVideo from '../components/ScrollPlayVideo';
 import { CRUISE_SERIES_DAYS, REEL_DATA } from '../data/siteContent';
 
 export default function CruiseShipPage() {
@@ -137,13 +138,7 @@ export default function CruiseShipPage() {
             <p className="sec-sub">{REEL_DATA.sub}</p>
           </div>
           <div className="reel-frame">
-            <video
-              className="reel-video"
-              src={REEL_DATA.videoSrc}
-              controls
-              playsInline
-              preload="metadata"
-            />
+            <ScrollPlayVideo src={REEL_DATA.videoSrc} />
           </div>
         </div>
       </section>

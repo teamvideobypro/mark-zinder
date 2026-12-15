@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SeaCanvas from '../components/SeaCanvas';
+import ScrollPlayVideo from '../components/ScrollPlayVideo';
 import {
   BOOK_DATA,
   CRED_DATA,
@@ -591,13 +592,7 @@ export default function HomePage({ lenisRef }) {
           </div>
 
           <div className="reel-frame">
-            <video
-              className="reel-video"
-              src={REEL_DATA.videoSrc}
-              controls
-              playsInline
-              preload="metadata"
-            />
+            <ScrollPlayVideo src={REEL_DATA.videoSrc} />
           </div>
         </div>
       </section>
