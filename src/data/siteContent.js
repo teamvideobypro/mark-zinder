@@ -136,6 +136,7 @@ export const REEL_DATA = {
   titleStart: 'See Mark ',
   titleItalic: 'hold the room.',
   sub: 'Stand-up comedy meets intellectual discovery. Watch Mark live on a cruise ship theatre stage.',
+  videoSrc: 'https://bjsoshva83pw78zw.public.blob.vercel-storage.com/mark-zinder-cruise-reel.mp4',
   vimeoEmbedUrl:
     'https://player.vimeo.com/video/1255230708?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
 };

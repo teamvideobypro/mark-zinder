@@ -591,12 +591,12 @@ export default function HomePage({ lenisRef }) {
           </div>
 
           <div className="reel-frame">
-            <iframe
-              className="reel-vimeo"
-              src={REEL_DATA.vimeoEmbedUrl}
-              title="Mark Zinder Cruise Ship Keynote Reel"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-              allowFullScreen
+            <video
+              className="reel-video"
+              src={REEL_DATA.videoSrc}
+              controls
+              playsInline
+              preload="metadata"
             />
           </div>
         </div>
