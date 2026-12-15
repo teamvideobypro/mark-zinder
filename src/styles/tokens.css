@@ -1,69 +1,41 @@
 /* ==========================================================================
-   MARK ZINDER DESIGN SYSTEM: EDITORIAL AUTHORITY & CLARITY
+   MARK ZINDER V11 DESIGN TOKENS
    ========================================================================== */
 
 :root {
-  /* Brand Authority Palette: Deep Navy & Charcoal */
-  --navy-950: #06101d;
-  --navy-900: #0b1b32;
-  --navy-850: #102442;
-  --navy-800: #152e54;
-  --navy-700: #1f406e;
+  --navy: #0b1a2b;
+  --navy-2: #102338;
+  --navy-3: #081320;
 
-  --charcoal-900: #1a212e;
-  --charcoal-800: #2b3445;
-  --slate-600: #4a5568;
-  --slate-500: #64748b;
+  --ivory: #f4efe6;
+  --ivory-2: #ece5d8;
+  --paper: #fbf8f2;
 
-  /* Energy & Optimism Accents: Gold & Warm Orange */
-  --gold-600: #b8860b;
-  --gold-500: #d4a017;
-  --gold-400: #e7bc48;
-  --gold-300: #f3d57a;
-  --gold-100: #fbf3d9;
+  --ink: #0b1a2b;
+  --muted: #5a6472;
+  --line: rgba(11, 26, 43, 0.12);
 
-  --orange-600: #d9641e;
-  --orange-500: #ea782e;
-  --orange-400: #f59451;
+  --brass: #c9a86a;
+  --brass-ink: #7e5f2c;
 
-  /* Clean Whitespace & Editorial Surfaces */
-  --white: #ffffff;
-  --ivory-50: #faf8f4;
-  --ivory-100: #f2ede3;
-  --ivory-200: #e6dfd1;
+  --on-navy: #f4efe6;
+  --on-navy-muted: rgba(244, 239, 230, 0.68);
+  --line-dark: rgba(244, 239, 230, 0.14);
 
-  /* Borders & Subtle Hairlines */
-  --border-light: rgba(11, 27, 50, 0.1);
-  --border-gold: rgba(212, 160, 23, 0.35);
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Typography */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 12px;
 
-  /* Type Scale: High Readability */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.1875rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.25rem;
-  --text-4xl: 3rem;
+  --pad: clamp(20px, 4vw, 56px);
+  --header-h: 76px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
 
-  /* Layout & Spacing */
-  --container-max: 1200px;
-  --nav-height: 76px;
-
-  /* Subtle Shadows */
-  --shadow-sm: 0 2px 8px rgba(6, 16, 29, 0.05);
-  --shadow-md: 0 10px 28px rgba(6, 16, 29, 0.08);
-
-  /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 9999px;
-
-  /* Transitions */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+@media (max-width: 760px) {
+  :root {
+    --header-h: 68px;
+  }
 }

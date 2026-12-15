@@ -1,107 +1,71 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Anchor, Mail, MapPin, Phone } from 'lucide-react';
-import { SITE_META } from '../data/siteContent';
+import { HEADER_NAV, SITE_META } from '../data/siteContent';
 
-export default function Footer({ onOpenBooking }) {
+export default function Footer({ lenisRef }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const handleAnchor = (e, id) => {
+  const handleNav = (e, href) => {
     e.preventDefault();
     if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
+      navigate('/' + href);
+      return;
+    }
+    const el = document.querySelector(href);
+    if (!el) return;
+    if (lenisRef?.current) {
+      lenisRef.current.scrollTo(el, { offset: -20 });
     } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <footer className="malcom-footer">
-      <div className="container">
-        <div className="malcom-footer-card">
-          <div>
-            <div className="brand-mark" style={{ marginBottom: 14 }}>
-              <img src="/images/mz-logo.png" alt="Mark Zinder MZ Logo" className="brand-mark__logo" />
-              <span className="brand-mark__name">{SITE_META.speakerName.toUpperCase()}</span>
-            </div>
-            <p style={{ margin: 0, color: 'var(--slate-600)', fontSize: '0.94rem', maxWidth: '34ch' }}>
-              Keynote speaking on AI, history, future trends, and humor for global stages and
-              1,000-seat cruise ship theaters.
-            </p>
-          </div>
+    <footer className="footer">
+      <div className="wrap">
+        <p className="foot-word">
+          Mark <em>Zinder</em>
+        </p>
 
-          <div>
-            <strong className="malcom-footer-heading">Navigation</strong>
-            <ul className="malcom-footer-links">
-              <li>
-                <a href="/#about" onClick={(e) => handleAnchor(e, 'about')}>
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="/#topics" onClick={(e) => handleAnchor(e, 'topics')}>
-                  Speaking Topics
-                </a>
-              </li>
-              <li>
-                <Link
-                  to="/cruise-ship-speaking"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--orange-600)', fontWeight: 600 }}
-                >
-                  <Anchor size={14} aria-hidden="true" />
-                  <span>Cruise Ship Speaking</span>
-                </Link>
-              </li>
-              <li>
-                <a href="/#videos" onClick={(e) => handleAnchor(e, 'videos')}>
-                  Videos
-                </a>
-              </li>
-              <li>
-                <a href="/#contact" onClick={(e) => handleAnchor(e, 'contact')}>
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div className="foot-row">
+          <p className="foot-tag">{SITE_META.tagline}</p>
 
-          <div>
-            <strong className="malcom-footer-heading">Speaking Desk</strong>
-            <ul className="malcom-footer-links">
-              <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Mail size={15} color="#D9641E" aria-hidden="true" />
-                <a href={`mailto:${SITE_META.email}`}>{SITE_META.email}</a>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Phone size={15} color="#D9641E" aria-hidden="true" />
-                <span>{SITE_META.phone}</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <MapPin size={15} color="#D9641E" aria-hidden="true" />
-                <span>{SITE_META.location}</span>
-              </li>
-            </ul>
-            <button
-              type="button"
-              className="btn btn--navy btn--sm"
-              style={{ marginTop: 18 }}
-              onClick={() => onOpenBooking('Footer Availability Inquiry')}
-            >
-              Book Mark Zinder
-            </button>
+          <nav className="foot-nav" aria-label="Footer">
+            {HEADER_NAV.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleNav(e, item.href)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a href="#book" onClick={(e) => handleNav(e, '#book')}>
+              Book Mark
+            </a>
+            <Link to="/cruise-ship-speaking">Cruise Page</Link>
+          </nav>
+
+          <p className="foot-loc">{SITE_META.location}</p>
+
+          <div className="socials">
+            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noreferrer">
+              YouTube
+            </a>
+            <a href="https://x.com" target="_blank" rel="noreferrer">
+              X
+            </a>
           </div>
         </div>
 
-        <div className="malcom-footer-bottom">
-          <span>
-            &copy; {new Date().getFullYear()} Mark Zinder &amp; Associates. All rights reserved.
-          </span>
-          <span>AI · History · Future Trends · Special Interest Enrichment</span>
-        </div>
+        <p className="foot-small">
+          &copy; {new Date().getFullYear()} {SITE_META.speakerName} &amp; Associates. All rights
+          reserved.
+        </p>
       </div>
     </footer>
   );

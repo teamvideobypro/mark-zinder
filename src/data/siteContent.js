@@ -1,208 +1,222 @@
 export const SITE_META = {
   speakerName: 'Mark Zinder',
-  tagline: 'Historian · Futurist · Storyteller',
-  domain: 'markzinder.com',
+  initials: 'MZ',
+  tagline: 'Keynote entertainment for cruise ships',
+  location: 'Nashville, TN',
   email: 'booking@markzinder.com',
-  phone: '(800) 555-0194',
-  location: 'Nashville, Tennessee · Speaking Worldwide',
 };
 
-export const NAV_LINKS = [
-  { label: 'About', to: '/#about' },
-  { label: 'Speaking Topics', to: '/#topics' },
-  { label: 'Cruise Ship Speaking', to: '/cruise-ship-speaking', featured: true },
-  { label: 'Videos', to: '/#videos' },
-  { label: 'Contact', to: '/#contact' },
+export const HEADER_NAV = [
+  { label: 'Talks', href: '#talks', num: '01' },
+  { label: 'Story', href: '#story', num: '02' },
+  { label: 'Reel', href: '#reel', num: '03' },
+  { label: 'Sailing', href: '#sailing', num: '04' },
 ];
 
-export const HERO_CONTENT = {
-  badge: 'Historian · Futurist · Storyteller',
-  headline: 'Understanding the Revolutions Shaping Our World. And What Happens Next.',
-  subheadline:
-    'Entertaining, enlightening insights on AI, history, and future trends with Mark Zinder.',
-  primaryCta: 'Watch Video',
-  secondaryCta: 'Book Mark Zinder',
+export const HERO_DATA = {
+  eyebrow: 'Keynote entertainment for cruise ships',
+  line1: 'Standing room',
+  line2Prefix: 'only. ',
+  line2Italic: 'At sea.',
+  sub: 'Forty years on global stages, from NASA and IBM to 1,000-seat ocean-liner theatres. History, AI, and sharp stand-up timing built for sea days.',
+  primaryCta: 'Book Mark',
+  secondaryCta: 'See the three talks',
+  roles: ['Historian', 'Futurist', 'Former New York magician'],
+  card: {
+    label: 'Next sailing',
+    value: 'Queen Victoria · 5 Feb',
+    tag: 'To confirm',
+  },
 };
 
-export const SPEAKING_TOPICS = [
-  {
-    id: 'how-we-got-to-now',
-    number: '01',
-    tag: 'Historical Revolutions',
-    title: 'How We Got to Now',
-    subtitle: 'The historical revolutions and patterns that predict the future.',
-    description:
-      'Every major breakthrough has an echo in history. Mark connects the printing press and age of sail to modern shifts, giving audiences a clear compass for what comes next.',
-    takeaways: [
-      'Why turbulent eras consistently precede golden ages of human ingenuity',
-      'Historical parallels from the Renaissance, Industrial Age, and Space Race',
-      'How to spot real generational shifts beneath daily headlines',
-    ],
-    idealFor: 'Cruise Sea-Day Enrichment, University Forums & Executive Retreats',
-    duration: '45 to 60 Min Keynote + Audience Q&A',
-    outlineIntro:
-      'Delivered with crisp storytelling, historical humor, and clear visuals. Zero dry academic lectures.',
-  },
-  {
-    id: 'beyond-ai',
-    number: '02',
-    tag: 'Future Breakthroughs',
-    title: 'Beyond AI: What in the World Happens Next?',
-    subtitle:
-      'Breakthroughs in solar energy, vertical farming, and supercomputing.',
-    description:
-      'Step past doom-and-gloom headlines. Mark reveals the real-world inventions reshaping clean energy, abundant food, medicine, and daily human life.',
-    takeaways: [
-      'Next-generation solar abundance and the quiet shift in global energy',
-      'Vertical farming and bio-engineering feeding cities on far less water',
-      'How supercomputing and human-centered AI advance longevity and curiosity',
-    ],
-    idealFor: 'Curious Lifelong Learners, Innovation Summits & Luxury Voyages',
-    duration: '45 to 60 Min Keynote + Fireside Q&A',
-    outlineIntro:
-      'Explains modern science in plain, warm language everyone in the room enjoys.',
-  },
-  {
-    id: 'what-are-the-odds',
-    number: '03',
-    tag: 'Humor & Human Resilience',
-    title: 'What Are the Odds?',
-    subtitle:
-      'A humorous, inspiring journey about overcoming obstacles and changing your life.',
-    description:
-      'Drawing on his years managing comedy clubs, performing magic, and studying improbable turning points, Mark delivers a hilarious look at luck, timing, and resilience.',
-    takeaways: [
-      'True stories of improbable coincidences that altered world history',
-      'Why curiosity and adaptability beat rigid predictions in every chapter of life',
-      'Practical wisdom for turning unexpected detours into your finest chapter',
-    ],
-    idealFor: 'Opening Night Galas, Special Interest Series & Cultural Foundations',
-    duration: '45 to 60 Min Entertaining Keynote',
-    outlineIntro:
-      'Stand-up timing meets grounded optimism, leaving audiences laughing and inspired.',
-  },
-];
+export const CRED_DATA = {
+  label: 'Has spoken for organisations including',
+  orgs: ['IBM', 'NASA’s Jet Propulsion Laboratory'],
+  marqueeItems: [
+    { text: 'After lunch, the futurist', italic: false },
+    { text: 'How We Got to Now', italic: false },
+    { text: 'Beyond AI', italic: true },
+    { text: 'What Are the Odds?', italic: false },
+    { text: 'Before lunch, the historian', italic: true },
+  ],
+};
 
-export const VIDEO_REELS = [
-  {
-    id: 'Nfel6qdXrNI',
-    youtubeId: 'Nfel6qdXrNI',
-    url: 'https://youtu.be/Nfel6qdXrNI',
-    tag: 'Keynote Program 01',
-    title: 'Artificial Intelligence: Retaining Your Relevance',
-    duration: 'Watch Program',
-    thumb: 'https://img.youtube.com/vi/Nfel6qdXrNI/hqdefault.jpg',
-    description:
-      'How AI is transforming work and daily life while keeping human judgment, humor, and curiosity at the center.',
-  },
-  {
-    id: '2TTwNLIDSjE',
-    youtubeId: '2TTwNLIDSjE',
-    url: 'https://youtu.be/2TTwNLIDSjE?si=VujT0YDb_tZ30i4n',
-    tag: 'Keynote Program 02',
-    title: 'How We Got to Now',
-    duration: 'Watch Program',
-    thumb: 'https://img.youtube.com/vi/2TTwNLIDSjE/hqdefault.jpg',
-    description:
-      'Looking backward through history’s sharpest turning points to see tomorrow clearly, delivered with comedy-club timing.',
-  },
-  {
-    id: 'SZWdy2klF-A',
-    youtubeId: 'SZWdy2klF-A',
-    url: 'https://youtu.be/SZWdy2klF-A?si=0R6Fxy_OZN77O9CM',
-    tag: 'Keynote Program 03',
-    title: 'What Happens Next?',
-    duration: 'Watch Program',
-    thumb: 'https://img.youtube.com/vi/SZWdy2klF-A/hqdefault.jpg',
-    description:
-      'An optimistic tour of solar energy, vertical farming, supercomputing, and the inventions quietly reshaping our world.',
-  },
-  {
-    id: '3NFAedOmLBU',
-    youtubeId: '3NFAedOmLBU',
-    url: 'https://youtu.be/3NFAedOmLBU?si=XrSYgeqL07nAPUnW',
-    tag: 'Keynote Program 04',
-    title: 'Is It Different This Time?',
-    duration: 'Watch Program',
-    thumb: 'https://img.youtube.com/vi/3NFAedOmLBU/hqdefault.jpg',
-    description:
-      'Separating real generational shifts from passing headlines, giving audiences calm perspective and sharp wit.',
-  },
-];
+export const STORY_DATA = {
+  eyebrow: 'The story',
+  titleStart: 'If you can make it in New York… ',
+  titleItalic: 'you can hold a theatre at sea.',
+  lead: 'Long before advising global executives or keynoting for NASA’s Jet Propulsion Laboratory, Mark Zinder ran New York comedy clubs and performed sleight-of-hand magic. He learned early that an audience retains seven times more when it is laughing while it learns.',
+  timeline: [
+    {
+      year: '1979',
+      title: 'Comedy clubs & sleight of hand',
+      text: 'Cut his teeth in New York rooms where you earn attention in the first ninety seconds or lose the crowd.',
+    },
+    {
+      year: 'Early ’80s',
+      title: 'Beside Sir John Templeton',
+      text: 'Spent years as National Spokesman alongside legendary global thinker Sir John Templeton, studying multi-century patterns.',
+    },
+    {
+      year: 'On stage',
+      title: 'Zero jargon, 1,000 seats',
+      text: 'Replaced dry charts with vivid storytelling about history, AI, solar breakthroughs, and human resilience.',
+    },
+    {
+      year: 'The rule',
+      title: 'Be so good they have to like you',
+      text: 'Every talk is crafted so guests keep debating it across dinner tables and lounges all evening.',
+    },
+  ],
+};
 
-export const WORK_WITH_MARK_STEPS = [
-  {
-    id: 'see',
-    title: 'See Mark In Action',
-    description:
-      'Watch Mark’s keynote previews to see how he blends history, AI, and sharp humor.',
+export const TALKS_DATA = {
+  eyebrow: 'Three talks · One sea day',
+  titleStart: 'The history before lunch. ',
+  titleItalic: 'The future after.',
+  sub: 'Three distinct 45-to-60 minute keynotes built for curious, well-travelled guests. Zero sales pitches.',
+  talks: [
+    {
+      id: 'talk-1',
+      meta: 'Talk 01 · Morning / History',
+      title: 'How We Got to Now',
+      dek: 'The historical revolutions and patterns that predict the future.',
+      excerpt:
+        '“Every breakthrough of our era has an echo five hundred years back — once you see the rhythm, tomorrow makes sense.”',
+      fullParagraphs: [
+        'From Gutenberg’s printing press and the age of sail to modern global shifts, Mark traces how turbulent chapters consistently precede bursts of human ingenuity.',
+        'Delivered with crisp historical wit and zero textbook dryness, this talk sets an electric tone for the entire enrichment programme.',
+      ],
+      theme: 'compass',
+    },
+    {
+      id: 'talk-2',
+      meta: 'Talk 02 · Afternoon / Futurism',
+      title: 'Beyond AI: What in the World Happens Next?',
+      dek: 'Extraordinary breakthroughs in solar energy, vertical farming, and supercomputing.',
+      excerpt:
+        '“Bad news travels at fibre-optic speed. Real breakthroughs grow quietly — until suddenly, they reshape daily life.”',
+      fullParagraphs: [
+        'Stripping away sci-fi alarmism and technical jargon, Mark walks guests through the real-world inventions transforming clean energy, abundant food, and longevity.',
+        'Audiences leave optimistic, informed, and armed with clear dinner-table insights.',
+      ],
+      theme: 'solar',
+    },
+    {
+      id: 'talk-3',
+      meta: 'Talk 03 · Gala / Comedy & Odds',
+      title: 'What Are the Odds?',
+      dek: 'A humorous, inspiring journey about overcoming obstacles and changing your life.',
+      excerpt:
+        '“Nobody has ever successfully predicted the future while taking themselves too seriously.”',
+      fullParagraphs: [
+        'Drawing on his comedy-club and magic roots alongside improbable turns in world history, Mark delivers a hilarious finale on timing, luck, and adaptability.',
+        'Equally at home as a standalone headline show or the joyful capstone to a multi-day sea series.',
+      ],
+      theme: 'odds',
+    },
+  ],
+  doubleBanner: {
+    kicker: 'The double bill',
+    titleStart: 'Historian before lunch, ',
+    titleItalic: 'futurist after.',
+    cta: 'Book the double bill →',
   },
-  {
-    id: 'reach-out',
-    title: 'Reach Out',
-    description:
-      'Share your sailing dates or event details through our quick booking inquiry.',
-  },
-  {
-    id: 'book',
-    title: 'Book Mark Zinder',
-    description:
-      'Mark tailors his talk or multi-day sea series to fit your audience and itinerary.',
-  },
-  {
-    id: 'captivate',
-    title: 'Captivate Your Audience',
-    description:
-      'Guests laugh while learning, retaining 7x more and leaving inspired.',
-  },
-];
+};
 
-export const TESTIMONIALS = [
-  {
-    featured: true,
-    quote:
-      'There are only two people I could listen to all day; one is Frank Sinatra and the other is Mark Zinder.',
-    author: 'Joe Volturo',
-    role: 'Executive Audience Review',
-  },
-  {
-    featured: false,
-    quote:
-      'In just a few hours, word of your presentation spread like wildfire. Your delivery was dynamic and laced with insights that kept the entire audience waiting for more.',
-    author: 'Program Committee Review',
-    role: 'Southern California Keynote Forum',
-  },
-  {
-    featured: false,
-    quote:
-      'We wanted a speaker who would entertain and give real reasons for long-term optimism. Mark was a home run. The audience comment cards were off the charts.',
-    author: 'Event & Enrichment Director',
-    role: 'National Conference Series',
-  },
-];
+export const LETTER_DATA = {
+  eyebrow: 'From Cunard',
+  quote:
+    'Mark Zinder is one of those rare speakers who can walk onto a 1,000-seat cruise theatre stage, have the entire room laughing within two minutes, and leave them talking about history and AI for the rest of the crossing.',
+  attribution: 'Sharon Havers, Entertainment Booking Consultant, Cunard (Queen Mary 2)',
+};
 
-export const FAQ_ITEMS = [
-  {
-    question: 'Does Mark tailor his talks for cruise ship sea-day enrichment vs. corporate keynotes?',
-    answer:
-      'Yes. For ocean and luxury cruise sailings, Mark delivers a 2 to 6 part Special Interest series tailored for curious, well-traveled 60+ guests: stand-up humor, world history, and optimistic AI insights with zero sales pitches.',
-  },
-  {
-    question: 'Why do audiences retain 7x more information in Mark’s sessions?',
-    answer:
-      'Rooted in his early career managing comedy clubs and performing magic, Mark pairs crisp comedic timing with clear visual storytelling. When guests laugh while learning, complex ideas stick.',
-  },
-  {
-    question: 'What AV and stage setup does Mark require in a 1,000-seat theater?',
-    answer:
-      'A wireless lavalier or headset microphone and standard 16:9 HDMI projection. Mark brings self-contained visuals and needs zero complex rigging.',
-  },
-  {
-    question: 'How far in advance should Cruise Directors or Event Planners reach out?',
-    answer:
-      'We recommend checking availability 3 to 9 months ahead for world cruises and headline conferences. Our Nashville speaking desk replies within 24 hours.',
-  },
-];
+export const REEL_DATA = {
+  eyebrow: 'The reel',
+  titleStart: 'See Mark ',
+  titleItalic: 'hold the room.',
+  sub: 'Stand-up comedy meets intellectual discovery. Watch Mark live on a cruise ship theatre stage.',
+  vimeoEmbedUrl:
+    'https://player.vimeo.com/video/1255230708?title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479',
+};
+
+export const QUOTES_DATA = {
+  eyebrow: 'Testimonials',
+  title: 'What cruise lines, agents and guests say',
+  items: [
+    {
+      quote:
+        'Mark packs the theatre every single sea day. Guests queue early and talk about his sessions all week.',
+      name: 'Gary Skillcorn',
+      role: 'PEEL Entertainment',
+    },
+    {
+      quote:
+        'There are only two people I could listen to all day; one is Frank Sinatra and the other is Mark Zinder.',
+      name: 'Drew Mateer',
+      role: 'Executive Audience Review',
+    },
+    {
+      quote:
+        'Dynamic, hilarious, and laced with insights that kept the entire room waiting for the next talk.',
+      name: 'Gary Velie',
+      role: 'Conference & Voyage Director',
+    },
+    {
+      quote:
+        'Zero jargon, zero sales pitch — just pure intellectual entertainment that our 60+ guests adored.',
+      name: 'Michael Kahn',
+      role: 'Special Interest Programming',
+    },
+    {
+      quote:
+        'We wanted a speaker who would entertain and give real reasons for optimism. The comment cards were off the charts.',
+      name: 'David Schwab',
+      role: 'National Forum Chair',
+    },
+    {
+      quote:
+        'Witty, warm, and effortlessly commanding. One of the highest-rated enrichment speakers on our roster.',
+      name: 'Michele Goebel',
+      role: 'Guest Enrichment Coordinator',
+    },
+  ],
+};
+
+export const SAILING_DATA = {
+  eyebrow: 'Upcoming sailing',
+  title: 'Next on board.',
+  passKicker: 'Boarding pass · Guest speaker',
+  shipName: 'Queen Victoria',
+  details: [
+    { label: 'Date', value: '5 February' },
+    { label: 'Speaker', value: 'Mark Zinder' },
+    { label: 'Talks', value: 'To be announced' },
+  ],
+  stamp: 'Date to confirm',
+  stubKicker: 'Your ship next?',
+  stubTitleStart: 'Bring the double bill ',
+  stubTitleItalic: 'on board.',
+  stubCta: 'Ask about dates →',
+};
+
+export const BOOK_DATA = {
+  eyebrow: 'Book Mark',
+  titleStart: 'Book Mark for ',
+  titleItalic: 'your sailing.',
+  sub: 'Available for ocean, expedition, and luxury river itineraries worldwide, plus headline corporate and cultural stages.',
+  slots: [
+    '2 to 6-part Special Interest sea-day series',
+    'Morning history & afternoon AI double bills',
+    'Plug-and-play AV: wireless mic + 16:9 HDMI',
+  ],
+  talkChips: [
+    { id: 'chip-how', label: 'How We Got to Now' },
+    { id: 'chip-ai', label: 'Beyond AI' },
+    { id: 'chip-odds', label: 'What Are the Odds?' },
+    { id: 'chip-double', label: 'Double bill' },
+  ],
+};
 
 export const CRUISE_SERIES_DAYS = [
   {
@@ -214,7 +228,7 @@ export const CRUISE_SERIES_DAYS = [
     highlights: [
       'Sets an energetic, joyful tone for the enrichment program',
       'Sparks lively conversation across dinner tables and lounges',
-      'Witty, accessible storytelling tailored for well-traveled 60+ guests',
+      'Witty, accessible storytelling tailored for well-travelled 60+ guests',
     ],
     duration: '45-Min Main Theater Talk + 15-Min Live Q&A',
   },
@@ -239,7 +253,7 @@ export const CRUISE_SERIES_DAYS = [
       'Blending comedy-club timing, magic roots, and true stories of improbable odds, Mark delivers a joyful finale that brings the theater to its feet.',
     highlights: [
       'Stand-up comedy pacing fused with practical optimism',
-      '7x higher retention because guests laugh from start to finish',
+      '7× higher retention because guests laugh from start to finish',
       'Optional evening "Ask the Futurist" salon in the lounge',
     ],
     duration: '50-Min Signature Finale',

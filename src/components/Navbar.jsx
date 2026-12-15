@@ -1,125 +1,129 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { CalendarCheck, Menu, X } from 'lucide-react';
-import { NAV_LINKS, SITE_META } from '../data/siteContent';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { HEADER_NAV, SITE_META } from '../data/siteContent';
 
-export default function Navbar({ onOpenBooking }) {
+export default function Navbar({ lenisRef }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname, location.hash]);
+    if (menuOpen) {
+      document.body.classList.add('menu-open');
+    } else {
+      document.body.classList.remove('menu-open');
+    }
+    return () => document.body.classList.remove('menu-open');
+  }, [menuOpen]);
 
-  const handleNavClick = (e, to) => {
-    setMobileOpen(false);
-    if (to.startsWith('/#')) {
-      e.preventDefault();
-      const targetId = to.replace('/#', '');
-      if (location.pathname !== '/') {
-        navigate('/');
-        setTimeout(() => {
-          const el = document.getElementById(targetId);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 120);
-      } else {
-        const el = document.getElementById(targetId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && menuOpen) setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
+  const scrollToTarget = (e, href) => {
+    e.preventDefault();
+    setMenuOpen(false);
+
+    if (location.pathname !== '/') {
+      navigate('/' + href);
+      return;
+    }
+
+    const el = document.querySelector(href);
+    if (!el) return;
+
+    if (lenisRef?.current) {
+      lenisRef.current.scrollTo(el, { offset: -20 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
-      <div className="site-header__inner">
-        <Link to="/" className="brand-mark" aria-label="Mark Zinder Home">
-          <img src="/images/mz-logo.png" alt="Mark Zinder MZ Logo" className="brand-mark__logo" />
-          <span className="brand-mark__name">{SITE_META.speakerName.toUpperCase()}</span>
-        </Link>
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
 
-        <nav className="nav-pill-shell" aria-label="Primary Navigation">
-          <ul className="nav-links">
-            {NAV_LINKS.map((item) => {
-              const isCruiseActive =
-                item.to === '/cruise-ship-speaking' &&
-                location.pathname === '/cruise-ship-speaking';
-
-              return (
-                <li key={item.label}>
-                  <Link
-                    to={item.to}
-                    onClick={(e) => handleNavClick(e, item.to)}
-                    className={[
-                      'nav-link',
-                      isCruiseActive ? 'nav-link--active' : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                  >
-                    <span>{item.label}</span>
-                    {item.featured && <span className="nav-popular-tag">Popular</span>}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="nav-actions">
-          <button
-            type="button"
-            className="btn btn--navy btn--sm"
-            onClick={() => onOpenBooking('General Keynote Inquiry')}
+      <header
+        className={`site-header ${scrolled ? 'scrolled' : ''}`}
+        id="top-bar"
+      >
+        <div className="bar">
+          <a
+            className="brand"
+            href="#top"
+            onClick={(e) => scrollToTarget(e, '#top')}
+            aria-label="Mark Zinder Home"
           >
-            <span>Book Mark Zinder</span>
-          </button>
+            <span className="brand-mark">{SITE_META.initials}</span>
+            <span className="brand-name">{SITE_META.speakerName}</span>
+          </a>
+
+          <nav className="nav" aria-label="Primary">
+            {HEADER_NAV.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => scrollToTarget(e, item.href)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <a
+            className="btn btn-small btn-brass nav-cta"
+            href="#book"
+            onClick={(e) => scrollToTarget(e, '#book')}
+          >
+            Book Mark
+          </a>
 
           <button
             type="button"
-            className="mobile-menu-btn"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((prev) => !prev)}
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            <span />
+            <span />
           </button>
         </div>
-      </div>
+      </header>
 
-      {mobileOpen && (
-        <div className="mobile-drawer" role="dialog" aria-label="Mobile navigation">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              onClick={(e) => handleNavClick(e, item.to)}
+      <div className="menu" id="menu" hidden={!menuOpen}>
+        <nav aria-label="Mobile">
+          {HEADER_NAV.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => scrollToTarget(e, item.href)}
             >
+              <small>{item.num}</small>
               {item.label}
-            </Link>
+            </a>
           ))}
-          <button
-            type="button"
-            className="btn btn--primary"
-            style={{ marginTop: 8, width: '100%' }}
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenBooking('General Keynote Inquiry');
-            }}
-          >
-            <CalendarCheck size={16} aria-hidden="true" />
-            <span>Book Mark Zinder</span>
-          </button>
-        </div>
-      )}
-    </header>
+          <a href="#book" onClick={(e) => scrollToTarget(e, '#book')}>
+            <small>05</small>Book Mark
+          </a>
+        </nav>
+        <p className="menu-foot">{SITE_META.tagline}</p>
+      </div>
+    </>
   );
 }

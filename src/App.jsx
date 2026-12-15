@@ -1,97 +1,84 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import VideoModal from './components/VideoModal';
-import BookingModal from './components/BookingModal';
-import TopicDetailModal from './components/TopicDetailModal';
 import HomePage from './pages/HomePage';
 import CruiseShipPage from './pages/CruiseShipPage';
 
-function ScrollHandler() {
+gsap.registerPlugin(ScrollTrigger);
+
+function ScrollHandler({ lenisRef }) {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
-      const id = hash.replace('#', '');
       setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+        const el = document.querySelector(hash);
+        if (el && lenisRef.current) {
+          lenisRef.current.scrollTo(el, { offset: -20 });
+        } else if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 80);
+    } else if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      document.documentElement.scrollTop = 0;
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, lenisRef]);
 
   return null;
 }
 
 export default function App() {
-  const [activeVideo, setActiveVideo] = useState(null);
-  const [activeTopic, setActiveTopic] = useState(null);
-  const [bookingState, setBookingState] = useState({ open: false, context: '' });
+  const lenisRef = useRef(null);
 
-  const openBooking = (context = '') => setBookingState({ open: true, context });
-  const closeBooking = () => setBookingState({ open: false, context: '' });
+  useEffect(() => {
+    document.documentElement.classList.add('js', 'anim', 'lenis', 'lenis-smooth');
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const onTick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      lenis.destroy();
+      lenisRef.current = null;
+      document.documentElement.classList.remove('lenis', 'lenis-smooth');
+    };
+  }, []);
 
   return (
     <BrowserRouter>
-      <ScrollHandler />
-      <Navbar onOpenBooking={openBooking} onOpenVideo={setActiveVideo} />
+      <ScrollHandler lenisRef={lenisRef} />
+      <Navbar lenisRef={lenisRef} />
 
-      <main>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                onOpenVideo={setActiveVideo}
-                onOpenBooking={openBooking}
-                onOpenTopic={setActiveTopic}
-              />
-            }
-          />
-          <Route
-            path="/cruise-ship-speaking"
-            element={
-              <CruiseShipPage
-                onOpenVideo={setActiveVideo}
-                onOpenBooking={openBooking}
-              />
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <HomePage
-                onOpenVideo={setActiveVideo}
-                onOpenBooking={openBooking}
-                onOpenTopic={setActiveTopic}
-              />
-            }
-          />
-        </Routes>
-      </main>
+      <Routes>
+        <Route path="/" element={<HomePage lenisRef={lenisRef} />} />
+        <Route path="/cruise-ship-speaking" element={<CruiseShipPage />} />
+        <Route path="*" element={<HomePage lenisRef={lenisRef} />} />
+      </Routes>
 
-      <Footer onOpenBooking={openBooking} />
-
-      <VideoModal
-        video={activeVideo}
-        onClose={() => setActiveVideo(null)}
-        onBook={(label) => openBooking(label)}
-      />
-
-      <TopicDetailModal
-        topic={activeTopic}
-        onClose={() => setActiveTopic(null)}
-        onBook={(label) => openBooking(label)}
-      />
-
-      <BookingModal
-        open={bookingState.open}
-        contextLabel={bookingState.context}
-        onClose={closeBooking}
-      />
+      <Footer lenisRef={lenisRef} />
     </BrowserRouter>
   );
 }
