@@ -44,7 +44,7 @@ export const TALKS_DATA = {
   eyebrow: '',
   titleStart: 'Six speeches that are designed to educate ',
   titleItalic: 'and enlighten.',
-  sub: 'Six distinct 45-minute speeches.',
+  sub: 'Six distinct 45-minute speeches keynotes built for curious, well-travelled guests. Zero sales pitches.',
   talks: [
     {
       id: 'talk-1',
