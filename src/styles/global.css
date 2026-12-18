@@ -385,6 +385,8 @@ body.menu-open .menu {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .w-in {
@@ -460,6 +462,8 @@ body.menu-open .menu {
 .hero-title .line {
   display: block;
   overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .hero-title .line-in {
@@ -1558,10 +1562,6 @@ body.menu-open .menu {
 
   .talk-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .talk-grid .talk:last-child {
-    grid-column: 1 / -1;
   }
 
   .pass {

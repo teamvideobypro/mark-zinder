@@ -89,7 +89,7 @@ export default function Navbar({ lenisRef }) {
             href="#book"
             onClick={(e) => scrollToTarget(e, '#book')}
           >
-            Book Mark
+            Contact Mark
           </a>
 
           <button
@@ -119,7 +119,7 @@ export default function Navbar({ lenisRef }) {
             </a>
           ))}
           <a href="#book" onClick={(e) => scrollToTarget(e, '#book')}>
-            <small>05</small>Book Mark
+            <small>03</small>Contact Mark
           </a>
         </nav>
         <p className="menu-foot">{SITE_META.tagline}</p>

@@ -42,7 +42,7 @@ export default function Footer({ lenisRef }) {
               </a>
             ))}
             <a href="#book" onClick={(e) => handleNav(e, '#book')}>
-              Book Mark
+              Contact Mark
             </a>
             <Link to="/cruise-ship-speaking">Cruise Page</Link>
           </nav>
