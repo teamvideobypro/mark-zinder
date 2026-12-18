@@ -413,7 +413,7 @@ body.menu-open .menu {
 .hero {
   position: relative;
   min-height: 100vh;
-  padding: calc(var(--header-h) + 56px) 0 42px;
+  padding: calc(var(--header-h) + 76px) 0 44px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1530,7 +1530,7 @@ body.menu-open .menu {
    CRUISE SHIP SPEAKING DEDICATED ROUTE (/cruise-ship-speaking)
    ========================================================================== */
 .cruise-v11-hero {
-  padding: calc(var(--header-h) + 64px) 0 88px;
+  padding: calc(var(--header-h) + 84px) 0 88px;
   background: radial-gradient(circle at 65% 32%, #183251 0%, var(--navy) 52%, var(--navy-3) 100%);
   color: var(--on-navy);
 }

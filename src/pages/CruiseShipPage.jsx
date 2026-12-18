@@ -1,14 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
 import ScrollPlayVideo from '../components/ScrollPlayVideo';
 import { CRUISE_SERIES_DAYS, REEL_DATA } from '../data/siteContent';
 
 export default function CruiseShipPage() {
   const [activeDayIdx, setActiveDayIdx] = useState(0);
   const currentDay = CRUISE_SERIES_DAYS[activeDayIdx];
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.to('.hero-title .line-in', {
+        y: 0,
+        duration: 0.9,
+        stagger: 0.1,
+        ease: 'power3.out',
+      });
+    }, rootRef);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <main id="main">
+    <main id="main" ref={rootRef}>
       <section className="cruise-v11-hero">
         <div className="wrap">
           <Link
@@ -42,7 +56,7 @@ export default function CruiseShipPage() {
           </p>
           <div className="hero-ctas">
             <Link className="btn btn-brass" to="/#book">
-              Book Mark for your sailing
+              Contact Mark for your sailing
             </Link>
             <a className="btn btn-ghost" href="#cruise-reel">
               Watch the cruise reel

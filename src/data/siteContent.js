@@ -112,7 +112,7 @@ export const TALKS_DATA = {
 export const LETTER_DATA = {
   eyebrow: 'From Cunard',
   quote:
-    'Mark Zinder is one of those rare speakers who can walk into a 1000-seat theater stage, have the entire room laughing within two minutes, and leave them talking about history and future events for the rest of the cruise.',
+    'Mark Zinder is one of those rare speakers who can walk into a 500-seat theater, have the entire room laughing within two minutes, and leave them talking about history and future events for the rest of the cruise.',
   attribution: 'Sharon Havers, Entertainment Booking Consultant, Cunard (Queen Mary 2)',
 };
 

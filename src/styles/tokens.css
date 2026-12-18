@@ -29,7 +29,7 @@
   --r-md: 20px;
   --r-sm: 12px;
 
-  --pad: clamp(20px, 4vw, 56px);
+  --pad: clamp(28px, 5vw, 72px);
   --header-h: 76px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
