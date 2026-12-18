@@ -41,10 +41,10 @@ export const CRED_DATA = {
 };
 
 export const TALKS_DATA = {
-  eyebrow: 'Six distinct 45-minute speeches',
-  titleStart: 'Six speeches that educate ',
+  eyebrow: '',
+  titleStart: 'Six speeches that are designed to educate ',
   titleItalic: 'and enlighten.',
-  sub: 'Six speeches that are designed to educate and enlighten.',
+  sub: 'Six distinct 45-minute speeches.',
   talks: [
     {
       id: 'talk-1',

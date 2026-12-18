@@ -360,7 +360,7 @@ export default function HomePage({ lenisRef }) {
       <section className="talks section" id="talks" aria-labelledby="talks-title">
         <div className="wrap">
           <div className="sec-head">
-            <p className="eyebrow">{TALKS_DATA.eyebrow}</p>
+            {TALKS_DATA.eyebrow && <p className="eyebrow">{TALKS_DATA.eyebrow}</p>}
             <h2 className="h2 split" id="talks-title">
               <SplitWords text={TALKS_DATA.titleStart} italicPart={TALKS_DATA.titleItalic} />
             </h2>
